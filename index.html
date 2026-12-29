@@ -142,6 +142,13 @@ section{padding:72px 0}
 .price-card .amount small{font-size:18px;color:var(--muted);font-weight:500}
 .price-card .note{color:var(--bone-dim);font-size:15px;margin:0}
 .price-foot{color:var(--muted);font-size:15px;margin-top:20px;text-align:center}
+.cleaning-card{margin-top:14px;background:linear-gradient(180deg,#261c10,var(--panel));border:1px solid var(--brass);
+  border-radius:var(--radius);padding:26px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+.cleaning-card .species{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:23px;font-weight:600}
+.cleaning-card .note{color:var(--bone-dim);font-size:15.5px;margin:6px 0 0;max-width:640px}
+.cleaning-card .amount{font-family:"Oswald",sans-serif;font-size:44px;font-weight:700;color:var(--brass-bright);line-height:1.1;white-space:nowrap}
+.cleaning-card .amount small{display:block;font-size:15px;color:var(--muted);font-weight:500;text-align:right;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:520px){.cleaning-card .amount small{text-align:left}}
 
 /* estimator */
 .estimator{background:var(--bg2);border-block:1px solid var(--line-soft)}
@@ -592,6 +599,13 @@ header[id]{scroll-margin-top:66px}
       <div class="price-card"><span class="species">Moose / Cattle</span><span class="amount">$500</span><p class="note">Moose and cattle skulls</p></div>
       <div class="price-card"><span class="species">Furbearers</span><span class="amount">$100</span><p class="note">Coyote, bobcat, and other furbearers</p></div>
     </div>
+    <div class="cleaning-card">
+      <div>
+        <span class="species">Skull Cleaning Only</span>
+        <p class="note">Beetle cleaned, returned as-is &mdash; no degreasing, whitening, finishing, or mount. Just the cleaning.</p>
+      </div>
+      <span class="amount">$100<small>Flat Rate</small></span>
+    </div>
     <p class="price-foot">Veterans, active military, and first responders take $25 off.</p>
   </div>
 </section>
@@ -605,7 +619,7 @@ header[id]{scroll-margin-top:66px}
     </div>
     <div class="est-box">
       <div>
-        <p class="est-label">Species</p>
+        <p class="est-label">Species / Service</p>
         <div class="chips" id="speciesChips"></div>
         <p class="est-label">Extras &amp; Finishes</p>
         <div class="chips" id="extraChips"></div>
@@ -880,7 +894,8 @@ header[id]{scroll-margin-top:66px}
     {name:"Antelope",price:175},
     {name:"Elk",price:400},
     {name:"Moose / Cattle",price:500},
-    {name:"Furbearer",price:100}
+    {name:"Furbearer",price:100},
+    {name:"Skull Cleaning Only",price:100,line:"Skull cleaning only (beetle cleaned, as-is)"}
   ];
   var extras=[
     {name:"Skinning fee",price:30},
@@ -933,14 +948,14 @@ header[id]{scroll-margin-top:66px}
 
   function render(){
     var items=[], total=0;
-    if(selSpecies!==null){ items.push([species[selSpecies].name+" mount",species[selSpecies].price]); total+=species[selSpecies].price; }
+    if(selSpecies!==null){ items.push([species[selSpecies].line||species[selSpecies].name+" mount",species[selSpecies].price]); total+=species[selSpecies].price; }
     extras.forEach(function(e,i){ if(selExtras[i]){ items.push([e.name,e.price]); total+=e.price; } });
     if(vet && total>0){ items.push(["Veteran / military / first responder discount",-25]); total-=25; }
     if(total<0) total=0;
     lines.innerHTML="";
     if(!items.length){
       var li=document.createElement("li"); li.className="empty";
-      li.textContent="Pick a species to start your estimate.";
+      li.textContent="Pick a species or service to start your estimate.";
       lines.appendChild(li);
     } else {
       items.forEach(function(it){
