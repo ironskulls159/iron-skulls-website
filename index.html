@@ -665,7 +665,7 @@ header[id]{scroll-margin-top:66px}
     <div class="sec-head">
       <p class="kicker">Iron Skulls Gear</p>
       <h2>Order Merch</h2>
-      <p>Pick your gear, choose pickup at the shop or shipping, then text us the order. We&rsquo;ll confirm availability &mdash; and hoodie, koozie, and shipping costs &mdash; by text.</p>
+      <p>Pick your gear, choose pickup at the shop or flat-rate shipping for $12, then text us the order and pay with <a href="https://venmo.com/u/ironskulls56" target="_blank" rel="noopener">Venmo @ironskulls56</a>. We&rsquo;ll confirm availability &mdash; and hoodie and koozie prices &mdash; by text.</p>
     </div>
     <div class="est-box">
       <div>
@@ -799,13 +799,14 @@ header[id]{scroll-margin-top:66px}
         <p class="est-label">Pickup or Shipping?</p>
         <div class="fulfill">
           <button type="button" class="chip" id="fulfillPickup" aria-pressed="true">Pickup</button>
-          <button type="button" class="chip" id="fulfillShip" aria-pressed="false">Shipping</button>
+          <button type="button" class="chip" id="fulfillShip" aria-pressed="false">Shipping +$12</button>
         </div>
         <label class="name-label" for="merchName">Your Name (Optional)</label>
         <input class="name-input" id="merchName" type="text" autocomplete="name" placeholder="So we know whose order it is">
         <div class="est-sum"><span id="merchSumLabel">Total</span><strong id="merchSum">$0</strong></div>
         <a class="btn btn-brass" id="merchText" href="sms:+12184218923">Text My Order</a>
-        <p class="est-fine" id="merchFine">Pickup at 605 West Howard Ave, Keewatin &mdash; we&rsquo;ll text you when it&rsquo;s ready.</p>
+        <a class="btn btn-ghost" style="margin-top:10px" href="https://venmo.com/u/ironskulls56" target="_blank" rel="noopener">Pay with Venmo @ironskulls56</a>
+        <p class="est-fine" id="merchFine">Pickup at 605 West Howard Ave, Keewatin &mdash; we&rsquo;ll text you when it&rsquo;s ready. Pay with Venmo @ironskulls56.</p>
       </div>
     </div>
   </div>
@@ -1189,13 +1190,22 @@ header[id]{scroll-margin-top:66px}
       li.appendChild(name); li.appendChild(price); li.appendChild(remove);
       lines.appendChild(li);
     });
-    sumLabel.textContent=hasAsk&&hasPriced?"Priced Subtotal":"Total";
-    sumEl.textContent=hasAsk&&!hasPriced?"Ask":"$"+subtotal;
+    var shipping=(fulfill==="ship"&&cart.length)?12:0;
+    if(shipping){
+      var shipLi=document.createElement("li");
+      var shipName=document.createElement("span"); shipName.textContent="Flat-rate shipping";
+      var shipPrice=document.createElement("span"); shipPrice.className="order-price"; shipPrice.textContent="$12";
+      shipLi.appendChild(shipName); shipLi.appendChild(shipPrice);
+      lines.appendChild(shipLi);
+    }
+    var total=subtotal+shipping;
+    sumLabel.textContent=hasAsk&&(hasPriced||shipping)?"Priced Subtotal":"Total";
+    sumEl.textContent=hasAsk&&!hasPriced&&!shipping?"Ask":"$"+total;
     var notes=[];
     if(hasAsk) notes.push("Hoodie and koozie prices confirmed by text — not in the total yet.");
     notes.push(fulfill==="ship"
-      ? "Shipping is figured per order and confirmed by text — not included in the total."
-      : "Pickup at 605 West Howard Ave, Keewatin — we'll text you when it's ready.");
+      ? "Flat $12 shipping is included in the total. Text your order, then pay with Venmo @ironskulls56."
+      : "Pickup at 605 West Howard Ave, Keewatin — we'll text you when it's ready. Pay with Venmo @ironskulls56.");
     fine.textContent=notes.join(" ");
 
     var msg;
@@ -1207,10 +1217,12 @@ header[id]{scroll-margin-top:66px}
         var unit=products[entry.key].price(entry.size);
         parts.push("• "+label(entry)+(unit===null?" — ask for price":" — $"+(unit*entry.qty)));
       });
-      if(hasPriced) parts.push((hasAsk?"Priced subtotal: $":"Total: $")+subtotal);
+      if(shipping) parts.push("• Flat-rate shipping — $12");
+      if(hasPriced||shipping) parts.push((hasAsk?"Priced subtotal: $":"Total: $")+total);
       parts.push(fulfill==="ship"
-        ? "Shipping, please — I know shipping is figured per order and not included."
+        ? "Shipping, please."
         : "Pickup at the shop, please.");
+      parts.push("Paying with Venmo @ironskulls56.");
       var name=nameInput.value.trim();
       if(name) parts.push("Name: "+name);
       msg=parts.join("\n");
