@@ -5,8 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Iron Skulls — European Mounts | Keewatin, Minnesota</title>
-<meta name="description" content="Iron Skulls in Keewatin, Minnesota. Beetle-cleaned European skull mounts. Degreasing the long way is what makes our quality stand out. Call or text 218-421-8923.">
+<title>Iron Skulls | European Mounts &amp; Skull Mounts — Keewatin, MN</title>
+<meta name="description" content="Beetle-cleaned European mounts &amp; skull mounts in Keewatin, MN — deer, bear, elk, moose, antelope &amp; furbearers. Serving Duluth to Bemidji. Call/text 218-421-8923.">
+<link rel="canonical" href="https://ironskullsmn.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Iron Skulls",
+  "description": "Beetle-cleaned European mounts and skull mounts in Keewatin, Minnesota — deer, bear, elk, moose, antelope, and furbearers.",
+  "url": "https://ironskullsmn.com",
+  "telephone": "+1-218-421-8923",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "605 West Howard Ave",
+    "addressLocality": "Keewatin",
+    "addressRegion": "MN",
+    "postalCode": "55753",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {"@type": "City", "name": "Keewatin, MN"},
+    {"@type": "City", "name": "Hibbing, MN"},
+    {"@type": "City", "name": "Grand Rapids, MN"},
+    {"@type": "City", "name": "Duluth, MN"},
+    {"@type": "City", "name": "Bemidji, MN"},
+    {"@type": "City", "name": "Virginia, MN"},
+    {"@type": "City", "name": "Eveleth, MN"},
+    {"@type": "City", "name": "Chisholm, MN"},
+    {"@type": "City", "name": "Nashwauk, MN"},
+    {"@type": "City", "name": "Coleraine, MN"},
+    {"@type": "City", "name": "Deer River, MN"}
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "European Mounts & Skull Mounts",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Deer European mount"}, "price": "175", "priceCurrency": "USD"},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Antelope European mount"}, "price": "175", "priceCurrency": "USD"},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bear European mount"}, "price": "250", "priceCurrency": "USD"},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Elk European mount"}, "price": "400", "priceCurrency": "USD"},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Moose / cattle skull mount"}, "price": "500", "priceCurrency": "USD"},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Furbearer skull mount"}, "price": "100", "priceCurrency": "USD"},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Skull cleaning only — beetle cleaned, returned as-is"}, "price": "100", "priceCurrency": "USD"}
+    ]
+  },
+  "sameAs": ["https://www.facebook.com/IronSkullsMN"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -78,6 +124,33 @@ section{padding:72px 0}
 .kicker{font-family:"Barlow Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);font-size:14px;margin:0 0 10px}
 .sec-head h2{font-size:clamp(32px,5vw,46px);font-weight:600}
 .sec-head p{color:var(--bone-dim);margin:14px 0 0}
+
+/* european mounts */
+.euro{border-bottom:1px solid var(--line-soft)}
+.euro-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:44px;align-items:start}
+@media(max-width:860px){.euro-grid{grid-template-columns:1fr;gap:36px}}
+.euro-main p{color:var(--bone-dim);margin:0 0 16px}
+.euro-main p strong{color:var(--bone)}
+.euro-sub{font-size:22px;letter-spacing:.05em;margin:30px 0 14px}
+.euro-sub span{color:var(--brass)}
+.euro-steps{list-style:none;margin:0;padding:0;counter-reset:euro}
+.euro-steps li{position:relative;padding:13px 0 13px 52px;border-bottom:1px dashed var(--line-soft);color:var(--bone-dim)}
+.euro-steps li:last-child{border-bottom:0}
+.euro-steps li::before{counter-increment:euro;content:counter(euro);position:absolute;left:0;top:9px;
+  width:36px;height:36px;border:1px solid var(--brass);border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:"Oswald",sans-serif;font-weight:600;color:var(--brass-bright);background:var(--panel)}
+.euro-steps strong{color:var(--bone)}
+.euro-towns{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.euro-towns li{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--panel);
+  font-family:"Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:15px;color:var(--bone-dim)}
+.euro-side{display:grid;gap:14px}
+.euro-cta{background:linear-gradient(180deg,#261c10,var(--panel));border:1px solid var(--brass);
+  border-radius:var(--radius);padding:26px 24px}
+.euro-cta h3{font-size:22px;letter-spacing:.04em;margin:0 0 10px}
+.euro-cta p{color:var(--bone-dim);margin:0 0 8px;font-size:15.5px}
+.euro-cta p strong{color:var(--bone)}
+.euro-cta .btn{width:100%;margin-top:12px}
+.euro-cta .btn + .btn{margin-top:10px}
 
 /* gallery */
 .g-item{position:relative;display:block;width:100%;margin:0;padding:0;border:1px solid var(--line-soft);
@@ -381,6 +454,7 @@ header[id]{scroll-margin-top:66px}
   <div class="wrap nav-in">
     <a class="brand" href="#top">Iron <span>Skulls</span></a>
     <div class="nav-links">
+      <a href="#european-mounts">European Mounts</a>
       <a href="#gallery">Gallery</a>
       <a href="#skull-care">Skull Care</a>
       <a href="#process">How It Works</a>
@@ -401,6 +475,7 @@ header[id]{scroll-margin-top:66px}
   <template id="sideListTemplate">
     <p class="side-head">On This Page</p>
     <a href="#top" data-section="top" class="active" aria-current="true">Home</a>
+    <a href="#european-mounts" data-section="european-mounts">European Mounts</a>
     <a href="#gallery" data-section="gallery">Gallery</a>
     <a href="#skull-care" data-section="skull-care">Skull Care</a>
     <a href="#process" data-section="process">How It Works</a>
@@ -436,6 +511,70 @@ header[id]{scroll-margin-top:66px}
   <p><strong>$25 off</strong> for veterans, active military &amp; first responders</p>
   <small>Our way of saying thanks. Just let us know when you drop off.</small>
 </div>
+
+<section class="euro" id="european-mounts">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">European Mounts &middot; Keewatin, Minnesota</p>
+      <h2>European Mounts &amp; Skull Mounts in Keewatin, MN</h2>
+      <p>Iron Skulls does beetle-cleaned European mounts and skull mounts in Keewatin, Minnesota, serving hunters from Duluth to Bemidji.</p>
+    </div>
+    <div class="euro-grid">
+      <div class="euro-main">
+        <h3 class="euro-sub">What Is a <span>European Mount?</span></h3>
+        <p>A European mount — also called a skull mount — is the <strong>cleaned skull with the antlers or horns</strong>, finished and ready to hang. There&rsquo;s <strong>no hide</strong> on it, unlike a shoulder mount. What you see is the bone itself: the skull, the teeth, and the rack your animal grew.</p>
+        <p>At Iron Skulls, every skull is <strong>beetle cleaned</strong> by dermestid beetles, then degreased, whitened, and finished in the shop in Keewatin. Deer, bear, elk, moose, antelope, cattle, and furbearers — if it has a skull, we can mount it.</p>
+        <h3 class="euro-sub">How Your Mount <span>Gets Done</span></h3>
+        <ol class="euro-steps">
+          <li><strong>Drop off by appointment.</strong> The shop is open, but drop-offs need a call appointment — call or text <a href="tel:+12184218923">218-421-8923</a> to schedule yours.</li>
+          <li><strong>Skinning.</strong> Joe skins the head and gets it ready for the next step.</li>
+          <li><strong>48-hour freeze.</strong> The head is frozen for 48 hours to kill fly larvae, ham beetles, grain beetles, and parasites that could kill the beetle colony.</li>
+          <li><strong>Beetles clean it.</strong> Dermestid beetles clean the skull gently and completely.</li>
+          <li><strong>Degreasing.</strong> The skull is degreased the long way, so grease doesn&rsquo;t bleed back through and yellow the bone.</li>
+          <li><strong>Whitening &amp; finishing.</strong> Whitened and finished clean, ready to hang.</li>
+          <li><strong>Pickup.</strong> We&rsquo;ll let you know when your mount is ready to pick up at the shop.</li>
+        </ol>
+        <h3 class="euro-sub">Serving Hunters <span>From Duluth to Bemidji</span></h3>
+        <p>The shop is in Keewatin, and hunters bring skulls in from all over northern Minnesota, including:</p>
+        <ul class="euro-towns">
+          <li>Keewatin</li>
+          <li>Hibbing</li>
+          <li>Grand Rapids</li>
+          <li>Duluth</li>
+          <li>Bemidji</li>
+          <li>Virginia</li>
+          <li>Eveleth</li>
+          <li>Chisholm</li>
+          <li>Nashwauk</li>
+          <li>Coleraine</li>
+          <li>Deer River</li>
+        </ul>
+      </div>
+      <div class="euro-side">
+        <div>
+          <h3 class="subhead">European Mount <span>Prices</span></h3>
+          <div class="list-card">
+            <div class="row"><span class="what">Deer</span><span class="amt">$175</span></div>
+            <div class="row"><span class="what">Antelope</span><span class="amt">$175</span></div>
+            <div class="row"><span class="what">Bear<small>300+ lbs — $350</small></span><span class="amt">$250</span></div>
+            <div class="row"><span class="what">Elk</span><span class="amt">$400</span></div>
+            <div class="row"><span class="what">Moose / Cattle</span><span class="amt">$500</span></div>
+            <div class="row"><span class="what">Furbearers</span><span class="amt">$100</span></div>
+            <div class="row"><span class="what">Skull Cleaning Only<small>Beetle cleaned, returned as-is — no degreasing, whitening, finishing, or mount</small></span><span class="amt">$100</span></div>
+          </div>
+          <p class="price-foot" style="text-align:left;margin-top:12px">Full price list, extras, and finishes are <a href="#prices">below</a>. Veterans, active military, and first responders take $25 off.</p>
+        </div>
+        <div class="euro-cta">
+          <h3>Schedule a Drop-Off</h3>
+          <p><strong>Iron Skulls</strong><br>605 West Howard Ave<br>Keewatin, MN 55753</p>
+          <p>The shop is open — drop-offs need a call appointment.</p>
+          <a class="btn btn-brass" href="tel:+12184218923">Call 218-421-8923</a>
+          <a class="btn btn-ghost" href="sms:+12184218923">Text 218-421-8923</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="gallery">
   <div class="wrap">
@@ -963,7 +1102,7 @@ header[id]{scroll-margin-top:66px}
   <div class="wrap">
     <p class="kicker">Get On The Books</p>
     <h2>Ready To Drop Off?</h2>
-    <p class="addr">605 West Howard Ave, Keewatin, MN</p>
+    <p class="addr">605 West Howard Ave, Keewatin, MN 55753</p>
     <p class="appt">Shop is open &mdash; call or text 218-421-8923 to schedule a drop-off</p>
     <div class="contact-ctas">
       <a class="btn btn-brass" href="tel:+12184218923">Call 218-421-8923</a>
@@ -976,7 +1115,7 @@ header[id]{scroll-margin-top:66px}
 <footer>
   <div class="wrap">
     <p class="f-brand">Iron Skulls &middot; European Mounts</p>
-    <p>605 West Howard Ave, Keewatin, MN &middot; <a href="tel:+12184218923">218-421-8923</a></p>
+    <p>605 West Howard Ave, Keewatin, MN 55753 &middot; <a href="tel:+12184218923">218-421-8923</a></p>
     <p>Beetle-cleaned skull mounts &middot; Shop is open &mdash; call or text to schedule a drop-off</p>
   </div>
 </footer>
