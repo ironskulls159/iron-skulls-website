@@ -206,6 +206,11 @@ section{padding:72px 0}
 .cleaning-card .amount{font-family:"Oswald",sans-serif;font-size:44px;font-weight:700;color:var(--brass-bright);line-height:1.1;white-space:nowrap}
 .cleaning-card .amount small{display:block;font-size:15px;color:var(--muted);font-weight:500;text-align:right;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:520px){.cleaning-card .amount small{text-align:left}}
+.other-card .amount{font-size:clamp(28px,4vw,36px);text-transform:uppercase;letter-spacing:.03em}
+.other-card .amount a{color:var(--brass-bright);text-decoration:none}
+.other-card .amount a:hover{text-decoration:underline}
+.other-card .amount small{text-transform:none;letter-spacing:.02em;font-size:16px}
+.est-sum strong.call{font-size:25px;text-transform:uppercase;letter-spacing:.03em;text-align:right;line-height:1.15}
 
 /* estimator */
 .estimator{background:var(--bg2);border-block:1px solid var(--line-soft)}
@@ -228,6 +233,8 @@ section{padding:72px 0}
 .est-sum strong{font-family:"Oswald",sans-serif;font-size:38px;color:var(--brass-bright)}
 .est-total .btn{width:100%}
 .est-fine{color:var(--muted);font-size:13.5px;margin:12px 0 0;text-align:center}
+.est-note{color:var(--bone-dim);font-size:15px;margin:12px 0 0}
+.est-note a{font-weight:600;white-space:nowrap}
 
 /* extras + merch lists */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px}
@@ -536,6 +543,7 @@ header[id]{scroll-margin-top:66px}
             <div class="row"><span class="what">Moose / Cattle</span><span class="amt">$500</span></div>
             <div class="row"><span class="what">Furbearers</span><span class="amt">$100</span></div>
             <div class="row"><span class="what">Skull Cleaning Only<small>Beetle cleaned, returned as-is — no degreasing, whitening, finishing, or mount</small></span><span class="amt">$100</span></div>
+            <div class="row"><span class="what">Other / Not Listed<small>Something not specified? Call/text <a href="tel:+12184218923">218-421-8923</a> for price</small></span><span class="amt">Call</span></div>
           </div>
           <p class="price-foot" style="text-align:left;margin-top:12px">Full price list, extras, and finishes are <a href="#prices">below</a>. Veterans, active military, and first responders take $25 off.</p>
         </div>
@@ -740,6 +748,13 @@ header[id]{scroll-margin-top:66px}
       </div>
       <span class="amount">$100<small>Flat Rate</small></span>
     </div>
+    <div class="cleaning-card other-card">
+      <div>
+        <span class="species">Other / Not Listed</span>
+        <p class="note">Got something that&rsquo;s not specified above? We take skulls from all over &mdash; call or text <a href="tel:+12184218923">218-421-8923</a> and we&rsquo;ll give you a price for it.</p>
+      </div>
+      <span class="amount"><a href="tel:+12184218923">Call for Price</a><small>218-421-8923</small></span>
+    </div>
     <p class="price-foot">Veterans, active military, and first responders take $25 off.</p>
   </div>
 </section>
@@ -755,6 +770,7 @@ header[id]{scroll-margin-top:66px}
       <div>
         <p class="est-label">Species / Service</p>
         <div class="chips" id="speciesChips"></div>
+        <p class="est-note">Something not specified? Pick <strong>Other / Not Listed</strong>, or call/text <a href="tel:+12184218923">218-421-8923</a> for a price.</p>
         <p class="est-label">Extras &amp; Finishes</p>
         <div class="chips" id="extraChips"></div>
         <p class="est-label">Discount</p>
@@ -1121,7 +1137,8 @@ header[id]{scroll-margin-top:66px}
     {name:"Elk",price:400},
     {name:"Moose / Cattle",price:500},
     {name:"Furbearer",price:100},
-    {name:"Skull Cleaning Only",price:100,line:"Skull cleaning only (beetle cleaned, as-is)"}
+    {name:"Skull Cleaning Only",price:100,line:"Skull cleaning only (beetle cleaned, as-is)"},
+    {name:"Other / Not Listed",price:null,call:true,line:"Other / not listed"}
   ];
   var extras=[
     {name:"Skinning fee",price:30},
@@ -1147,7 +1164,7 @@ header[id]{scroll-margin-top:66px}
     return b;
   }
   species.forEach(function(s,i){
-    var b=chip(s.name+" — $"+s.price);
+    var b=chip(s.call ? s.name+" — Call for price" : s.name+" — $"+s.price);
     b.addEventListener("click",function(){
       selSpecies=(selSpecies===i)?null:i;
       Array.prototype.forEach.call(spBox.children,function(c,j){
@@ -1174,9 +1191,14 @@ header[id]{scroll-margin-top:66px}
 
   function render(){
     var items=[], total=0;
-    if(selSpecies!==null){ items.push([species[selSpecies].line||species[selSpecies].name+" mount",species[selSpecies].price]); total+=species[selSpecies].price; }
+    var callForPrice=selSpecies!==null && !!species[selSpecies].call;
+    if(selSpecies!==null){
+      if(callForPrice){ items.push([species[selSpecies].line,null,"Call for price"]); }
+      else { items.push([species[selSpecies].line||species[selSpecies].name+" mount",species[selSpecies].price]); total+=species[selSpecies].price; }
+    }
     extras.forEach(function(e,i){ if(selExtras[i]){ items.push([e.name,e.price]); total+=e.price; } });
-    if(vet && total>0){ items.push(["Veteran / military / first responder discount",-25]); total-=25; }
+    if(vet && callForPrice){ items.push(["Veteran / military / first responder discount",null,"−$25"]); }
+    else if(vet && total>0){ items.push(["Veteran / military / first responder discount",-25]); total-=25; }
     if(total<0) total=0;
     lines.innerHTML="";
     if(!items.length){
@@ -1187,13 +1209,21 @@ header[id]{scroll-margin-top:66px}
       items.forEach(function(it){
         var li=document.createElement("li");
         var a=document.createElement("span"); a.textContent=it[0];
-        var b=document.createElement("span"); b.textContent=(it[1]<0?"−$":"$")+Math.abs(it[1]);
+        var b=document.createElement("span");
+        b.textContent=it[2] ? it[2] : (it[1]<0?"−$":"$")+Math.abs(it[1]);
         li.appendChild(a); li.appendChild(b); lines.appendChild(li);
       });
     }
-    sumEl.textContent="$"+total;
+    sumEl.classList.toggle("call",callForPrice);
+    sumEl.textContent=callForPrice ? (total>0 ? "Call + $"+total : "Call for price") : "$"+total;
+    textBtn.textContent=callForPrice ? "Text for a Price" : "Text This Estimate";
     var msg="Hi Iron Skulls! I'd like to set up a drop-off.";
-    if(items.length){
+    if(callForPrice){
+      var picked=items.slice(1).map(function(it){return it[0];});
+      msg="Hi Iron Skulls! I have something that's not listed on your site — could you give me a price for it?"+
+        (picked.length ? " I'm also interested in: "+picked.join(", ")+"." : "")+
+        " I'd like to set up a drop-off appointment.";
+    } else if(items.length){
       msg="Hi Iron Skulls! I used the price estimate on your site: "+
         items.map(function(it){return it[0];}).join(", ")+
         " — estimated total $"+total+". I'd like to set up a drop-off appointment.";
