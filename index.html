@@ -6,14 +6,14 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Iron Skulls | European Mounts &amp; Skull Mounts — Keewatin, MN</title>
-<meta name="description" content="Beetle-cleaned European mounts &amp; skull mounts in Keewatin, MN — deer, bear, elk, moose, antelope &amp; furbearers. Serving Duluth to Bemidji. Call/text 218-421-8923.">
+<meta name="description" content="Beetle-cleaned European mounts &amp; skull mounts in Keewatin, MN — deer, bear, elk, moose, antelope &amp; furbearers. Taking skulls from all over. Call/text 218-421-8923 for drop-off or shipping details.">
 <link rel="canonical" href="https://ironskullsmn.com/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Iron Skulls",
-  "description": "Beetle-cleaned European mounts and skull mounts in Keewatin, Minnesota — deer, bear, elk, moose, antelope, and furbearers.",
+  "description": "Beetle-cleaned European mounts and skull mounts in Keewatin, Minnesota — deer, bear, elk, moose, antelope, and furbearers. Takes skulls from all over; call for drop-off or shipping details.",
   "url": "https://ironskullsmn.com",
   "telephone": "+1-218-421-8923",
   "address": {
@@ -24,19 +24,6 @@
     "postalCode": "55753",
     "addressCountry": "US"
   },
-  "areaServed": [
-    {"@type": "City", "name": "Keewatin, MN"},
-    {"@type": "City", "name": "Hibbing, MN"},
-    {"@type": "City", "name": "Grand Rapids, MN"},
-    {"@type": "City", "name": "Duluth, MN"},
-    {"@type": "City", "name": "Bemidji, MN"},
-    {"@type": "City", "name": "Virginia, MN"},
-    {"@type": "City", "name": "Eveleth, MN"},
-    {"@type": "City", "name": "Chisholm, MN"},
-    {"@type": "City", "name": "Nashwauk, MN"},
-    {"@type": "City", "name": "Coleraine, MN"},
-    {"@type": "City", "name": "Deer River, MN"}
-  ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "European Mounts & Skull Mounts",
@@ -140,9 +127,6 @@ section{padding:72px 0}
   width:36px;height:36px;border:1px solid var(--brass);border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-family:"Oswald",sans-serif;font-weight:600;color:var(--brass-bright);background:var(--panel)}
 .euro-steps strong{color:var(--bone)}
-.euro-towns{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.euro-towns li{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--panel);
-  font-family:"Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:15px;color:var(--bone-dim)}
 .euro-side{display:grid;gap:14px}
 .euro-cta{background:linear-gradient(180deg,#261c10,var(--panel));border:1px solid var(--brass);
   border-radius:var(--radius);padding:26px 24px}
@@ -411,6 +395,11 @@ header[id]{scroll-margin-top:66px}
   padding:84px 16px 28px;overflow-y:auto;visibility:hidden;
   transform:translateX(calc(-100% - 40px));transition:transform .28s ease,visibility .28s}
 .side-tabs.open .side-list{transform:none;visibility:visible}
+@media(max-width:759px){
+  .side-list{display:none}
+  .side-tabs.open .side-list{display:block;animation:side-in .28s ease}
+}
+@keyframes side-in{from{transform:translateX(calc(-100% - 40px))}to{transform:none}}
 .side-head{font-family:"Barlow Condensed",sans-serif;letter-spacing:.28em;text-transform:uppercase;
   color:var(--muted);font-size:13px;margin:0 10px 12px}
 .side-list a{display:flex;align-items:center;min-height:46px;padding:10px 12px;margin:2px 0;border-radius:9px;
@@ -471,8 +460,7 @@ header[id]{scroll-margin-top:66px}
 
 <div class="side-tabs" id="sideTabs" role="navigation" aria-label="Page sections">
   <button type="button" class="side-toggle" id="sideToggle" aria-expanded="false" aria-controls="sideList" aria-label="Open section menu"><span class="burger" aria-hidden="true">&#8801;</span>Sections</button>
-  <div class="side-list" id="sideList"></div>
-  <template id="sideListTemplate">
+  <div class="side-list" id="sideList">
     <p class="side-head">On This Page</p>
     <a href="#top" data-section="top" class="active" aria-current="true">Home</a>
     <a href="#european-mounts" data-section="european-mounts">European Mounts</a>
@@ -487,7 +475,7 @@ header[id]{scroll-margin-top:66px}
     <a href="#reviews" data-section="reviews">Reviews</a>
     <a href="#contact" data-section="contact">Contact</a>
     <a class="side-fb" href="https://www.facebook.com/IronSkullsMN" target="_blank" rel="noopener">Facebook &#8599;</a>
-  </template>
+  </div>
 </div>
 
 <header class="hero" id="top">
@@ -517,7 +505,7 @@ header[id]{scroll-margin-top:66px}
     <div class="sec-head">
       <p class="kicker">European Mounts &middot; Keewatin, Minnesota</p>
       <h2>European Mounts &amp; Skull Mounts in Keewatin, MN</h2>
-      <p>Iron Skulls does beetle-cleaned European mounts and skull mounts in Keewatin, Minnesota, serving hunters from Duluth to Bemidji.</p>
+      <p>Iron Skulls does beetle-cleaned European mounts and skull mounts in Keewatin, Minnesota — and takes skulls from all over. Call or text <a href="tel:+12184218923">218-421-8923</a> for drop-off or shipping details.</p>
     </div>
     <div class="euro-grid">
       <div class="euro-main">
@@ -534,21 +522,8 @@ header[id]{scroll-margin-top:66px}
           <li><strong>Whitening &amp; finishing.</strong> Whitened and finished clean, ready to hang.</li>
           <li><strong>Pickup.</strong> We&rsquo;ll let you know when your mount is ready to pick up at the shop.</li>
         </ol>
-        <h3 class="euro-sub">Serving Hunters <span>From Duluth to Bemidji</span></h3>
-        <p>The shop is in Keewatin, and hunters bring skulls in from all over northern Minnesota, including:</p>
-        <ul class="euro-towns">
-          <li>Keewatin</li>
-          <li>Hibbing</li>
-          <li>Grand Rapids</li>
-          <li>Duluth</li>
-          <li>Bemidji</li>
-          <li>Virginia</li>
-          <li>Eveleth</li>
-          <li>Chisholm</li>
-          <li>Nashwauk</li>
-          <li>Coleraine</li>
-          <li>Deer River</li>
-        </ul>
+        <h3 class="euro-sub">Skulls <span>From All Over</span></h3>
+        <p>The shop is in Keewatin, Minnesota, but there&rsquo;s no service area — <strong>Iron Skulls takes skulls from all over.</strong> Call or text <a href="tel:+12184218923">218-421-8923</a> for drop-off or shipping details before you bring or send one in.</p>
       </div>
       <div class="euro-side">
         <div>
@@ -1232,8 +1207,7 @@ header[id]{scroll-margin-top:66px}
   var tabs=document.getElementById("sideTabs"),
       toggle=document.getElementById("sideToggle"),
       list=document.getElementById("sideList"),
-      template=document.getElementById("sideListTemplate"),
-      links=[], built=false;
+      links=Array.prototype.slice.call(list.querySelectorAll("a[data-section]"));
 
   function setOpen(open){
     tabs.classList.toggle("open",open);
@@ -1241,7 +1215,6 @@ header[id]{scroll-margin-top:66px}
     toggle.setAttribute("aria-label",open?"Close section menu":"Open section menu");
   }
   toggle.addEventListener("click",function(){
-    ensureList();
     setOpen(!tabs.classList.contains("open"));
   });
   document.addEventListener("click",function(e){
@@ -1259,11 +1232,7 @@ header[id]{scroll-margin-top:66px}
       else { link.removeAttribute("aria-current"); }
     });
   }
-  function ensureList(){
-    if(built) return;
-    built=true;
-    list.appendChild(template.content.cloneNode(true));
-    links=Array.prototype.slice.call(list.querySelectorAll("a[data-section]"));
+  (function initList(){
     links.forEach(function(link){
       link.addEventListener("click",function(){ setOpen(false); });
     });
@@ -1278,12 +1247,7 @@ header[id]{scroll-margin-top:66px}
         if(target) observer.observe(target);
       });
     }
-  }
-  var wide=window.matchMedia("(min-width:760px)");
-  if(wide.matches) ensureList();
-  if(wide.addEventListener){
-    wide.addEventListener("change",function(e){ if(e.matches) ensureList(); });
-  }
+  })();
 })();
 </script>
 <script>
