@@ -543,7 +543,7 @@ header[id]{scroll-margin-top:66px}
             <div class="row"><span class="what">Moose / Cattle</span><span class="amt">$500</span></div>
             <div class="row"><span class="what">Furbearers</span><span class="amt">$100</span></div>
             <div class="row"><span class="what">Skull Cleaning Only<small>Beetle cleaned, returned as-is — no degreasing, whitening, finishing, or mount</small></span><span class="amt">$100</span></div>
-            <div class="row"><span class="what">Other / Not Listed<small>Something not specified? Call/text <a href="tel:+12184218923">218-421-8923</a> for price</small></span><span class="amt">Call</span></div>
+            <div class="row"><span class="what">Other / Not Listed<small>Something not specified? Call/text <a href="tel:+12184218923">218-421-8923</a> for a quote</small></span><span class="amt">Call</span></div>
           </div>
           <p class="price-foot" style="text-align:left;margin-top:12px">Full price list, extras, and finishes are <a href="#prices">below</a>. Veterans, active military, and first responders take $25 off.</p>
         </div>
@@ -751,9 +751,9 @@ header[id]{scroll-margin-top:66px}
     <div class="cleaning-card other-card">
       <div>
         <span class="species">Other / Not Listed</span>
-        <p class="note">Got something that&rsquo;s not specified above? We take skulls from all over &mdash; call or text <a href="tel:+12184218923">218-421-8923</a> and we&rsquo;ll give you a price for it.</p>
+        <p class="note">Got something that&rsquo;s not specified above? We take skulls from all over &mdash; call or text <a href="tel:+12184218923">218-421-8923</a> and we&rsquo;ll give you a quote for it.</p>
       </div>
-      <span class="amount"><a href="tel:+12184218923">Call for Price</a><small>218-421-8923</small></span>
+      <span class="amount"><a href="tel:+12184218923">Call for quote</a><small>218-421-8923</small></span>
     </div>
     <p class="price-foot">Veterans, active military, and first responders take $25 off.</p>
   </div>
@@ -770,7 +770,7 @@ header[id]{scroll-margin-top:66px}
       <div>
         <p class="est-label">Species / Service</p>
         <div class="chips" id="speciesChips"></div>
-        <p class="est-note">Something not specified? Pick <strong>Other / Not Listed</strong>, or call/text <a href="tel:+12184218923">218-421-8923</a> for a price.</p>
+        <p class="est-note">Something not specified? Pick <strong>Other / Not Listed</strong>, or call/text <a href="tel:+12184218923">218-421-8923</a> for a quote.</p>
         <p class="est-label">Extras &amp; Finishes</p>
         <div class="chips" id="extraChips"></div>
         <p class="est-label">Discount</p>
@@ -1164,7 +1164,7 @@ header[id]{scroll-margin-top:66px}
     return b;
   }
   species.forEach(function(s,i){
-    var b=chip(s.call ? s.name+" — Call for price" : s.name+" — $"+s.price);
+    var b=chip(s.call ? s.name+" — Call for quote" : s.name+" — $"+s.price);
     b.addEventListener("click",function(){
       selSpecies=(selSpecies===i)?null:i;
       Array.prototype.forEach.call(spBox.children,function(c,j){
@@ -1193,7 +1193,7 @@ header[id]{scroll-margin-top:66px}
     var items=[], total=0;
     var callForPrice=selSpecies!==null && !!species[selSpecies].call;
     if(selSpecies!==null){
-      if(callForPrice){ items.push([species[selSpecies].line,null,"Call for price"]); }
+      if(callForPrice){ items.push([species[selSpecies].line,null,"Call for quote"]); }
       else { items.push([species[selSpecies].line||species[selSpecies].name+" mount",species[selSpecies].price]); total+=species[selSpecies].price; }
     }
     extras.forEach(function(e,i){ if(selExtras[i]){ items.push([e.name,e.price]); total+=e.price; } });
@@ -1215,8 +1215,8 @@ header[id]{scroll-margin-top:66px}
       });
     }
     sumEl.classList.toggle("call",callForPrice);
-    sumEl.textContent=callForPrice ? (total>0 ? "Call + $"+total : "Call for price") : "$"+total;
-    textBtn.textContent=callForPrice ? "Text for a Price" : "Text This Estimate";
+    sumEl.textContent=callForPrice ? (total>0 ? "Call + $"+total : "Call for quote") : "$"+total;
+    textBtn.textContent=callForPrice ? "Text for a Quote" : "Text This Estimate";
     var msg="Hi Iron Skulls! I'd like to set up a drop-off.";
     if(callForPrice){
       var picked=items.slice(1).map(function(it){return it[0];});
